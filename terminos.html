@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Condiciones del Servicio - Jarvis Bot</title>
+  <style>
+    :root {
+      --bg-dark: #071326;
+      --bg-card: #0c1f3d;
+      --bg-banner: #0d274c;
+      --accent: #38a3ff;
+      --accent-soft: rgba(56, 163, 255, 0.16);
+      --text-main: #f4f8ff;
+      --text-muted: #9fb3cf;
+      --border: rgba(110, 175, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 75% 15%, #12366b 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 16px 0;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-bottom: 4px;
+    }
+
+    nav a.active {
+      color: var(--text-main);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .btn-discord {
+      background: var(--accent);
+      color: #041021;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      padding: 44px 0 28px;
+      max-width: 620px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-line {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .panel {
+      background: rgba(9, 24, 48, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .item:last-of-type {
+      border-bottom: none;
+    }
+
+    .icon-box {
+      flex: 0 0 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .item h2 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .accept-box {
+      margin-top: 16px;
+      background: var(--bg-banner);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #041021;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px 0 36px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="terminos.html">
+        <span class="brand-badge">J</span>
+        <span>Jarvis Bot</span>
+      </a>
+      <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Comandos</a>
+        <a href="#">Soporte</a>
+        <a class="active" href="terminos.html">Políticas</a>
+      </nav>
+      <a class="btn-discord" href="#">Añadir al Discord</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Condiciones<br /><span>del Servicio</span></h1>
+      <p>Al utilizar Jarvis Bot, aceptas las siguientes condiciones de servicio.</p>
+      <div class="hero-line"></div>
+    </section>
+
+    <section class="panel">
+      <div class="item">
+        <div class="icon-box">📄</div>
+        <div>
+          <h2>Uso del Bot</h2>
+          <p>Jarvis Bot debe ser utilizado de forma responsable y conforme a las normativas de Discord.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="icon-box">🚫</div>
+        <div>
+          <h2>Prohibiciones</h2>
+          <p>No está permitido usar el bot para fines ilegales, dañinos, acosar a otros usuarios o realizar actividades que infrinjan las reglas de Discord.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="icon-box">⚙️</div>
+        <div>
+          <h2>Disponibilidad</h2>
+          <p>Nos esforzamos por mantener el servicio estable, aunque no garantizamos un funcionamiento libre de errores o interrupciones.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="icon-box">🔄</div>
+        <div>
+          <h2>Cambios en el Servicio</h2>
+          <p>Podemos modificar, suspender o descontinuar funciones del bot en cualquier momento, sin previo aviso.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="icon-box">✉️</div>
+        <div>
+          <h2>Contacto</h2>
+          <p>Si tienes alguna duda o problema, puedes unirte a nuestro servidor de soporte.</p>
+        </div>
+      </div>
+
+      <div class="accept-box">
+        <span class="check">✓</span>
+        <span>Al usar <strong>Jarvis Bot</strong>, aceptas estas condiciones de servicio.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <strong>Jarvis Bot</strong><br />
+        <span>Inteligencia. Conversación. Tecnología.</span>
+      </div>
+      <div class="footer-links">
+        <a href="privacidad.html">Política de Privacidad</a>
+        <a href="terminos.html">Condiciones del Servicio</a>
+        <a href="#">Invitar al Bot</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
